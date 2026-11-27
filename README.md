@@ -1,41 +1,44 @@
 # João Henrique
 
-Estou aprendendo desenvolvimento de software com foco em Python e back-end, construindo projetos para firmar os fundamentos de programação.
+Trabalho numa oficina mecânica em Poços de Caldas e estudo Análise e Desenvolvimento de Sistemas. O primeiro sistema que coloquei no ar nasceu de um problema de lá: o agendamento, que é feito pelo telefone e anotado no caderno.
 
-## Estudando no momento
+Desenvolvo para web com Python no back-end e estou caminhando para o fullstack.
 
-- Fundamentos de Python
-- Desenvolvimento web com Flask (rotas, templates, sessões)
-- SQL e SQLite
-- Autenticação e hash de senhas
-- Git e GitHub
-- Organização de código e boas práticas
+## O que já uso
+
+- **Python** e **Flask**: rotas, templates, sessões e Blueprints
+- **PostgreSQL**: consultas parametrizadas, um banco para desenvolvimento e outro para produção
+- **JavaScript**: `fetch` e atualização da página sem recarregar
+- **pytest**: testes automatizados com fixtures
+- **Git**, **GitHub** e deploy no **Render**
+
+## Estudando agora
+
+- JavaScript mais a fundo
+- React, em seguida
 
 ## Projetos
 
-### Oficina — Sistema de Agendamento Online
+### Agendamento SubSolo · no ar
 
-Aplicação web que permite ao cliente de uma oficina mecânica agendar um serviço pela internet, no lugar do agendamento por telefone anotado à mão.
+[Site no ar](https://agendamento-subsolo.onrender.com) · [Código](https://github.com/joaohfaria/agendamento-dev)
 
-Feito com Python, Flask, SQLite e HTML. O cliente escolhe o serviço e um horário disponível, e o servidor valida o pedido antes de salvar: não aceita data passada, atende apenas em horário comercial (segunda a sexta, com intervalo de almoço), não permite dois agendamentos no mesmo horário e recusa serviço que a oficina não oferece. O funcionário entra com login e senha para ver a agenda, com as senhas guardadas como hash.
+Sistema de agendamento para a SubSolo, uma oficina fictícia com as regras da oficina onde eu trabalho. O cliente escolhe o dia pelo celular e só vê os horários que ainda estão livres. O funcionário entra com login, acompanha a agenda e marca cada serviço como aguardando, em andamento ou pronto.
 
-Os horários disponíveis são gerados a partir do horário de funcionamento da oficina, então mudar a agenda não exige mexer no código.
+As regras vieram do dia a dia de uma oficina de verdade: não abre no fim de semana, não atende no horário de almoço, não cabem dois carros no mesmo horário. O servidor confere tudo isso de novo no momento do agendamento, mesmo com o JavaScript já escondendo os horários ocupados.
 
-Estou construindo para a oficina onde trabalho, então as regras vêm de como o negócio funciona de verdade.
+O que mais me ensinou foi o que deu errado. Um `database is locked` em produção. A migração de SQLite para PostgreSQL, quando descobri que o servidor apagava o banco a cada reinício. Um deploy que ficou 15 minutos travado esperando um banco que não respondia. Cada um desses está explicado nas decisões técnicas do README do projeto.
 
-Em desenvolvimento.
+`Python` `Flask` `PostgreSQL` `JavaScript` `pytest` `Render`
 
 ### DevManager
 
-Gerenciador de tarefas em linha de comando, feito em Python.
+Gerenciador de tarefas em linha de comando, feito em Python. As tarefas têm título, descrição, prioridade e status, e ficam salvas num arquivo JSON.
 
-As tarefas têm ID, título, descrição, prioridade e status, e ficam salvas num arquivo JSON para não se perderem entre uma execução e outra. Tem validação de entrada e tratamento de erros para dados inválidos e arquivo ausente.
-
-O projeto começou guardando tudo apenas na memória. Depois de perceber que as tarefas sumiam ao fechar o programa, implementei a persistência em JSON — e foi assim que aprendi manipulação de arquivos e tratamento de erros na prática.
+No começo, tudo ficava só na memória. Quando percebi que as tarefas sumiam ao fechar o programa, implementei a persistência em JSON, e foi assim que aprendi manipulação de arquivos e tratamento de erros na prática.
 
 ## Próximos passos
 
-- Deploy
-- APIs REST e endpoints em JSON
-- Testes automatizados com pytest
-- JavaScript no front-end
+- React
+- Um segundo projeto com a API em Flask e o front-end separado
+
